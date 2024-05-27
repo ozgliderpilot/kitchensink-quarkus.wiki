@@ -6,11 +6,11 @@ Original application uses set of technologies that require efforts in addition t
 
 | Original Module | Alternative for Quarkus | Risk/effort |
 | -------- | -------- | -------- |
-| CDI/EJB  | [Quarkus CDI](https://quarkus.io/guides/cdi-reference)     | Low risk/effort     |
-| JSF      | [Quarkus MyFaces](https://myfaces.apache.org/#/coregettingstarted?id=quarkus)     | High risk/effort due to contexts and JSF CDI beans |
+| CDI/EJB  | [Quarkus CDI](https://quarkus.io/guides/cdi-reference)     | Low risk / effort     |
+| JSF      | [Quarkus MyFaces](https://myfaces.apache.org/#/coregettingstarted?id=quarkus)     | High risk / effort due to contexts and JSF CDI beans |
 | JPA      | [MongoDB with Panache](https://quarkus.io/guides/mongodb-panache)     | Low risk / medium efforts. Data access layer needs update    |
 | Database migration with Hibernate| [Liquibase](https://quarkus.io/guides/liquibase-mongodb) (originally [Flyway](https://quarkus.io/guides/flyway)) | Medium risk / low effort |
-| JAX-RS | [Quarkus REST](https://quarkus.io/guides/rest) | Low risk/effort |
+| JAX-RS | [Quarkus REST](https://quarkus.io/guides/rest) | Low risk / effort |
 | Arquillian | [Quarkus JUnit5](https://quarkus.io/guides/getting-started-testing) | Low risk / medium effort |
 
 # Modernization Plan
