@@ -1,4 +1,3 @@
-# Summary
 **Kitchensink-quarkus** project showcases migration of [kitchensink](https://github.com/jboss-developer/jboss-eap-quickstarts/tree/8.0.x/kitchensink) Red Hat JBoss Enterprise Application based on [H2 Database](https://h2database.com/) to [Quarkus](https://quarkus.io/) platform leveraging [MongoDB](https://www.mongodb.com/).
 
 # Modernization Feasibility
