@@ -55,7 +55,9 @@ https://github.com/ifeelgood/kitchensink-quarkus/commit/c64ebf12e13ad8560bfba076
 ## Phase VI: Test Coverage
 - Increase test coverage to ensure the application is robust and reliable.
 
-Making sure the code we have migrated is working as expected. Increased coverage will also allow us to do fun experiments like upgrading major version of a library or migrating the database to MongoDB.
+Making sure the code we have migrated is working as expected. Increased coverage will also allow us to do fun experiments like upgrading the major version of a library or migrating the database to MongoDB.
+
+https://github.com/ifeelgood/kitchensink-quarkus/commit/b84e6c8f5540a0ac78390f120d0829e89158eeeb
 
 ## Phase VII: Polishing
 - Conduct manual testing and fix "that annoying bug".
