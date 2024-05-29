@@ -73,9 +73,23 @@ Because it is fun.
 
 https://github.com/ifeelgood/kitchensink-quarkus/commit/9e8080465996abf818257fe413152128d911ec7a
 
+## Bonus
+To compare the performance of both solutions a [hyperfoil](https://hyperfoil.io/) benchmark was used in the following setup:  
+- 1 CPU@2.1 GHz
+- 600 MB RAM
+- test: HTTP get of /index.jsf
+- test duration 300s
+
+Test results:
+- JBoss: 99%ile 20ms @75 TPS
+- Quarkus: 99%ile 8ms @175 TPS
+
 # Results
 
-- Leveraging container first platform (fast boot time, low memory usage)
+- Leveraging a modern container-first platform
+  - Faster boot time: 4s vs 25s
+  - Higher throughput: 175 TPS vs 75 TPS per core
+  - Lower memory footprint: 350MB vs 512MB
+- Increased test coverage: 32% to 91%
 - Migrated to MongoDB
-- Increased test coverage (32% to 91%)
 - Less code (data access layer simplified and a couple of resource classes removed)
