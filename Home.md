@@ -13,7 +13,7 @@ The original application uses a set of technologies that require effort in addit
 | Arquillian | [Quarkus JUnit5](https://quarkus.io/guides/getting-started-testing) | Low risk | Medium effort |
 
 # Modernization Plan and Implementation
-## Migration approach
+## Approach
 This project prioritized cost and risk minimization thus 'big bang' migration approach was taken. This means that in real-world scenario:
 - We will set up a test environment for the modernized solution
 - Perform code modernisation as described in phases I-VIII below
