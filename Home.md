@@ -3,16 +3,25 @@
 # Modernization Feasibility
 The original application uses a set of technologies that require effort in addition to simple 'lift and shift'. This ranges from simple module update to partial code rewriting. The table below outlines the result of research on modules to replace the original:
 
-| Original Module | Alternative for Quarkus | Risk/effort |
-| -------- | -------- | -------- |
-| CDI/EJB  | [Quarkus CDI](https://quarkus.io/guides/cdi-reference)     | Low risk / effort     |
-| JSF      | [Quarkus MyFaces](https://myfaces.apache.org/#/coregettingstarted?id=quarkus)     | High risk / effort due to contexts and JSF CDI beans |
-| JPA      | [MongoDB with Panache](https://quarkus.io/guides/mongodb-panache)     | Low risk / medium efforts. Data access layer needs update    |
-| Database migration with Hibernate| [Liquibase](https://quarkus.io/guides/liquibase-mongodb) (originally [Flyway](https://quarkus.io/guides/flyway)) | Medium risk / low effort |
-| JAX-RS | [Quarkus REST](https://quarkus.io/guides/rest) | Low risk / effort |
-| Arquillian | [Quarkus JUnit5](https://quarkus.io/guides/getting-started-testing) | Low risk / medium effort |
+| Original Module | Alternative for Quarkus | Risk | Effort to migrate |
+| -------- | -------- | -------- | -------- |
+| CDI/EJB  | [Quarkus CDI](https://quarkus.io/guides/cdi-reference)     | Low risk | Low effort     |
+| JSF      | [Quarkus MyFaces](https://myfaces.apache.org/#/coregettingstarted?id=quarkus)     | High risk due to contexts and JSF CDI beans | Medium effort |
+| JPA      | [MongoDB with Panache](https://quarkus.io/guides/mongodb-panache)     | Low risk | Medium effors. Data access layer needs an update |
+| Database migration with Hibernate| [Liquibase](https://quarkus.io/guides/liquibase-mongodb) (originally [Flyway](https://quarkus.io/guides/flyway)) | Medium risk | Low effort |
+| JAX-RS | [Quarkus REST](https://quarkus.io/guides/rest) | Low risk | Low effort |
+| Arquillian | [Quarkus JUnit5](https://quarkus.io/guides/getting-started-testing) | Low risk | Medium effort |
 
 # Modernization Plan and Implementation
+## Migration approach
+This project prioritized cost and risk minimization thus 'big bang' migration approach was taken. This means that in real-world scenario:
+- We will set up a test environment for the modernized solution
+- Perform code modernisation as described in phases I-VIII below
+- Test new solution
+- Prepare data migration scripts (out of scope of current project)
+- Perform production cutover from the old system to the new one with the full outage of the platform
+
+Code changes were intentionally limited to a minimum to reduce the risk of regression issues. Code smells/anti-patterns were deliberately left in place as is, including inconsistent logging, variable naming, and Exception handling. Java 21 constructions were not introduced for the same reasons.
 
 ## Phase I: Data Layer Migration
 - Migrate Member.java and MemberRepository.java from Hibernate JPA to Panache with the Hibernate Validator module.
@@ -90,6 +99,7 @@ Test results:
   - Faster boot time: 4s vs 25s
   - Higher throughput: 175 TPS vs 75 TPS per core
   - Lower memory footprint: 350MB vs 512MB
+  - Smaller image: 535 MB vs 902 MB
 - Increased test coverage: 32% to 91%
 - Migrated to MongoDB
 - Less code (data access layer simplified and a couple of resource classes removed)
