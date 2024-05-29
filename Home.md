@@ -77,6 +77,5 @@ https://github.com/ifeelgood/kitchensink-quarkus/commit/9e8080465996abf818257fe4
 
 - Leveraging container first platform (fast boot time, low memory usage)
 - Migrated to MongoDB
-- Increased test coverage (21% to 92%)
-- Fewer configuration files (TBD)
-- Less code (TBD)
+- Increased test coverage (32% to 91%)
+- Less code (data access layer simplified and a couple of resource classes removed)
